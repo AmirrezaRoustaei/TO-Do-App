@@ -14,9 +14,11 @@ class TaskAPITests(TestCase):
     def test_list(self): self.assertEqual(self.client.get(self.url).status_code,200)
     def test_create_valid(self): self.assertEqual(self.send("post",self.url,{"title":"تمرین"}).status_code,201)
     def test_create_blank_rejected(self): self.assertEqual(self.send("post",self.url,{"title":" "}).status_code,400)
-    def test_one_char_rejected(self): self.assertEqual(self.send("post",self.url,{"title":"الف"}).status_code,400)
+    def test_100_char_boundary_accepted(self): self.assertEqual(self.send("post",self.url,{"title":"ا"*100}).status_code,201)
+ 
+    def test_one_char_rejected(self): self.assertEqual(self.send("post",self.url,{"title":"ا"}).status_code,400)
     def test_two_char_boundary_accepted(self): self.assertEqual(self.send("post",self.url,{"title":"دو"}).status_code,201)
-    def test_100_char_boundary_accepted(self): self.assertEqual(self.send("post",self.url,{"title":"الف"*100}).status_code,201)
+ 
     def test_101_char_rejected(self): self.assertEqual(self.send("post",self.url,{"title":"الف"*101}).status_code,400)
     def test_detail(self): self.assertEqual(self.client.get(self.detail).status_code,200)
     def test_update(self): self.assertEqual(self.send("put",self.detail,{"title":"عنوان جدید","description":"شرح"}).status_code,200)
